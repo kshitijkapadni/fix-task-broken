@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__8223abe7fae945bc0724e2d3ad0b700c: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1052, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1037, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 656, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__t5ig96m__env --project-directory F:\HandshakeAI_Projects\TerminalBench2\fix-task-broken\log-report\environment -f C:\Users\kshka\AppData\Local\Temp\tmpbyo05b1n\log-report__t5iG96m__env-docker-compose-resources.json -f C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\kshka\AppData\Local\Temp\tmpq0nh1ykm\docker-compose-environment.json -f C:\Users\kshka\AppData\Local\Temp\tmp2qt99bg4\docker-compose-mounts.json cp main:/app/report.json jobs\2026-07-21__14-42-24\log-report__t5iG96m\artifacts\app\report.json. Return code: 1. Stdout:  log-report__t5ig96m__env-main-1 Copying log-report__t5ig96m__env-main-1:/app/report.json to jobs\2026-07-21__14-42-24\log-report__t5iG96m\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container b19b2d7d62a1de653e2a778b6ac335107ae60427f54f456f83154ef4ec6fe87a
+. Stderr: None. 

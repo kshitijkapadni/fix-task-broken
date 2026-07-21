@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+    ...<4 lines>...
+    )
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 450, in _run_agent_phase
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "G:\Python313\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 168, in wrapper
+    return await fn(self, instruction, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\claude_code.py", line 1516, in run
+    await self.exec_as_agent(
+    ...<13 lines>...
+    )
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 592, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\kshka\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\agents\installed\base.py", line 559, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.AgentAuthenticationError: Command failed (exit 1): export PATH="$HOME/.local/bin:$PATH"; harbor_claude_code_instruction_387d30f43d244ef58cc3e1366e114926="$HARBOR_CLAUDE_CODE_INSTRUCTION_387D30F43D244EF58CC3E1366E114926"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_387D30F43D244EF58CC3E1366E114926; printf "%s" "$harbor_claude_code_instruction_387d30f43d244ef58cc3e1366e114926" | claude --verbose --output-format=stream-json --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt
+stdout: {"type":"system","subtype":"init","cwd":"/app","session_id":"e593381f-5d9d-4227-80d1-9adce762dae6","tools":["Task","Bash","CronCreate","CronDelete","CronList","Edit","EnterWorktree","ExitWorktree","NotebookEdit","Read","ReportFindings","ScheduleWakeu ... [2098 chars truncated] ... d"}
+{"type":"result","subtype":"success","is_error":true,"api_error_status":null,"duration_ms":80,"duration_api_ms":0,"num_turns":1,"result":"Not logged in · Please run /login","stop_reason":"stop_sequence","session_id":"e593381f-5d9d-4227-80d1-9adce762dae6","total_cost_usd":0,"usage":{"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{},"permission_denials":[],"terminal_reason":"api_error","fast_mode_state":"off","uuid":"a89f4f7b-7f40-4e1c-9b30-9a02482e16a0"}
+
+stderr: None

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\kshka\\AppData\\Local\\Temp\\harbor-check-de8b9b15\\check-log-report"
+    },
+    "trial_name": "check-log-report__WumX8GD",
+    "trials_dir": "jobs\\2026-07-21__14-46-33",
+    "agent": {
+        "name": "claude-code",
+        "model_name": "claude-sonnet-4-6"
+    },
+    "job_id": "8ddc76ea-7088-4056-a6b4-b0af4f63b577"
+}

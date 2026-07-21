@@ -1,0 +1,13 @@
+{
+    "agents": [
+        {
+            "name": "claude-code",
+            "model_name": "claude-sonnet-4-6"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\kshka\\AppData\\Local\\Temp\\harbor-check-de8b9b15\\check-log-report"
+        }
+    ]
+}
